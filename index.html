@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIAD — akademia WebGL</title>
+  <meta name="description" content="Naucz się WebGL od pierwszego kontekstu do własnego renderera: bufory, shadery, macierze, tekstury, światło, framebuffery, instancing, post-processing i WebGL2. Czysta teoria po polsku — bez kompilatora w przeglądarce.">
+  <meta name="theme-color" content="#f6f9f9">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("triad-lang");
+        var l = q === "en" || q === "pl" ? q : (s === "en" ? "en" : "pl");
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f9f9'/%3E%3Cpath d='M32 8 56 52H8Z' fill='%230d9488' stroke='%230f172a' stroke-width='2'/%3E%3Cpath d='M32 8v44M8 52l24-26 24 26' stroke='%230ea5e9' stroke-width='2' opacity='.85'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>TRIAD<small>akademia WebGL</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki">Ścieżki</a>
+        <a href="#program">Program</a>
+        <a href="#referencja">Referencja</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button class="lang-btn" type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Akademia WebGL · po polsku</div>
+        <h1>Od pierwszego trójkąta do <em>własnego renderera.</em></h1>
+        <p>WebGL od absolutnych podstaw po post-processing i WebGL2. Kontekst, bufory, shadery, macierze, tekstury, światło i ramy — bez frameworka, który ukrywa szczegóły. Teoria, którą naprawdę da się wykorzystać.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>11</strong><span>kursów</span></div>
+          <div><strong>44</strong><span>lekcje</span></div>
+          <div><strong>2</strong><span>ścieżki</span></div>
+          <div><strong>100%</strong><span>po polsku</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfefe"/>
+                <stop offset="0.62" stop-color="#eef9fa"/>
+                <stop offset="1" stop-color="#e4f2f4"/>
+              </linearGradient>
+              <linearGradient id="gFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5eead4"/>
+                <stop offset="0.55" stop-color="#14b8a6"/>
+                <stop offset="1" stop-color="#0f766e"/>
+              </linearGradient>
+              <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7dd3fc"/>
+                <stop offset="1" stop-color="#2563eb"/>
+              </linearGradient>
+              <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#14b8a6" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="gBlueGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#3b82f6" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="gBlur"><feGaussianBlur stdDeviation="16"/></filter>
+              <filter id="gBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#gSky)"/>
+
+            <g stroke="#c3e6ea" stroke-width="1" opacity="0.75">
+              <path d="M0 356 H720 M0 402 H720 M0 452 H720"/>
+              <path d="M100 330 H620 M70 380 H650"/>
+              <path d="M150 300 H570 M120 400 H600"/>
+              <path d="M150 330 L80 520 M260 330 L230 520 M380 330 L370 520 M500 330 L520 520 M610 330 L660 520"/>
+            </g>
+
+            <circle cx="300" cy="210" r="245" fill="url(#gGlow)"/>
+            <circle cx="520" cy="330" r="215" fill="url(#gBlueGlow)"/>
+
+            <g transform="translate(360 265)">
+              <path d="M0 -150 L130 75 L-130 75 Z" fill="url(#gFill)" opacity="0.9" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M0 -150 L130 75 L-130 75 Z" fill="none" stroke="#0f766e" stroke-width="1.2" opacity="0.45"/>
+              <path d="M0 -150 L0 75 M-130 75 L130 75 M-65 -37 L65 -37" stroke="rgba(255,255,255,.6)" stroke-width="1.2" fill="none"/>
+              <circle cx="0" cy="-150" r="6" fill="#0f172a"/>
+              <circle cx="130" cy="75" r="6" fill="#0f172a"/>
+              <circle cx="-130" cy="75" r="6" fill="#0f172a"/>
+              <text x="8" y="-152" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f172a">v0</text>
+              <text x="136" y="80" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f172a">v1</text>
+              <text x="-152" y="80" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f172a">v2</text>
+            </g>
+
+            <path d="M230 115 L360 265 L490 415" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.5" filter="url(#gBlur4)"/>
+            <ellipse cx="372" cy="486" rx="210" ry="30" fill="#0d9488" opacity="0.14" filter="url(#gBlur)"/>
+
+            <g transform="translate(72,442)" stroke-linecap="round">
+              <circle cx="0" cy="0" r="26" fill="rgba(255,255,255,.92)" stroke="#b9dfe4"/>
+              <path d="M0 0 L20 0" stroke="#2563eb" stroke-width="2"/>
+              <path d="M0 0 L-12 14" stroke="#0d9488" stroke-width="2"/>
+              <path d="M0 0 L0 -20" stroke="#0ea5e9" stroke-width="2"/>
+              <text x="24" y="4" fill="#1d4ed8" font-family="JetBrains Mono, monospace" font-size="9">X</text>
+              <text x="-25" y="24" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9">Y</text>
+              <text x="-3" y="-26" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9">Z</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" fill="#64748b" font-size="9">
+              <text x="556" y="460">Frame 0187</text>
+              <text x="556" y="476">GL · 2.4 ms</text>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">triangle.gl</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span data-icon="move"></span>
+            <span class="is-active" data-icon="camera"></span>
+            <span data-icon="sun"></span>
+            <span data-icon="image"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Frame Debugger</span><i>GPU</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#99f6e4,#0d9488)"></span><span class="name">gl.clear</span><span class="mode">0.02 ms</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#7dd3fc,#2563eb)"></span><span class="name">gl.drawArrays(3)</span><span class="mode">0.84 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#5eead4,#0f766e)"></span><span class="name">gl.useProgram</span><span class="mode">0.01 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#bae6fd,#0284c7)"></span><span class="name">gl.bindVertexArray</span><span class="mode">0.01 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#ccfbf1,#0d9488)"></span><span class="name">swapBuffers</span><span class="mode">1.20 ms</span></div>
+            <footer><span>5 zdarzeń</span><span>2.4 ms</span></footer>
+          </div>
+        </div>
+        <div class="art-note"><span class="dot"></span><span><strong>44 lekcje</strong> · od kontekstu do WebGL2</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>WebGL</b> · Kontekst · VBO · VAO · Shader · GLSL ES · Uniform · Varying · MVP · Tekstura · Mipmapa · Phong · Framebuffer · Blending · Instancing · Frustum · Bloom · WebGL2 · UBO · Transform Feedback ·</span>
+      <span><b>WebGL</b> · Kontekst · VBO · VAO · Shader · GLSL ES · Uniform · Varying · MVP · Tekstura · Mipmapa · Phong · Framebuffer · Blending · Instancing · Frustum · Bloom · WebGL2 · UBO · Transform Feedback ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
+          <h2>Jeden kontekst. Dwie <em>drogi.</em></h2>
+        </div>
+        <p>Fundamenty prowadzą od pierwszego <code>getContext</code> do świateł i tekstur. Praktyka wchodzi tam, gdzie liczą się ramy, instancing, post-processing i architektura renderera.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Program</div>
+          <h2>Jedenaście kursów. <em>Zero lania wody.</em></h2>
+        </div>
+        <p>Każda lekcja to konkretny krok pracy GPU. Kod uruchamiasz poza platformą — we własnym edytorze i przeglądarce. Tutaj dostajesz teorię i szczegółowe opisy funkcji.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow">Metoda</div>
+          <h2>Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
+          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania poza platformą. Nie ma tu edytora ani kompilatora — masz pełną kontrolę nad własnym środowiskiem.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div><h3>Czytasz zwięźle</h3><p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii i bez ukrywania szczegółów API.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div><h3>Piszesz poza platformą</h3><p>Kod przenosisz do własnego projektu. Uruchamiasz w przeglądarce, debugujesz po swojemu i eksperymentujesz bez ograniczeń.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div><h3>Utrwalasz quizem</h3><p>Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie w przeglądarce.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-panel">
+          <div class="pipeline-head"><span class="dot"></span> WebGL · jedna klatka</div>
+          <div class="pipeline-flow">
+            <div class="pf-stage"><span>01</span><strong>Kontekst</strong><em>canvas + WebGL2</em></div>
+            <div class="pf-stage"><span>02</span><strong>Bufory</strong><em>VBO, VAO, atrybuty</em></div>
+            <div class="pf-stage"><span>03</span><strong>Shadery</strong><em>GLSL ES + program</em></div>
+            <div class="pf-stage"><span>04</span><strong>MVP</strong><em>macierze i kamera</em></div>
+            <div class="pf-stage"><span>05</span><strong>Draw</strong><em>tekstury, światło, stan</em></div>
+            <div class="pf-stage"><span>06</span><strong>Post</strong><em>framebuffery i efekty</em></div>
+          </div>
+          <div class="pipeline-note"><span>CPU ustawia stan</span><span>GPU rasteryzuje</span><span>Canvas pokazuje</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="referencja">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0">Referencja API</div>
+          <h2>Każda funkcja.<br><em>Wyjaśniona po ludzku.</em></h2>
+          <p>Nie szukaj po dokumentacji angielskiej, gdy potrzebujesz zrozumieć, co robi <code>texImage2D</code> albo dlaczego <code>uniformMatrix4fv</code> wymaga column-major. Referencja zbiera sygnatury, parametry, zastosowania i pułapki.</p>
+          <div class="lookdev-tags">
+            <span>getContext</span>
+            <span>bufferData</span>
+            <span>compileShader</span>
+            <span>uniformMatrix4fv</span>
+            <span>texImage2D</span>
+            <span>framebufferTexture2D</span>
+            <span>drawElements</span>
+            <span>vertexAttribDivisor</span>
+          </div>
+          <a href="platform.html#/reference" class="btn btn--primary">Otwórz referencję <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="rvBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbfefe"/>
+                <stop offset="0.55" stop-color="#eef9fa"/>
+                <stop offset="1" stop-color="#e6f1ff"/>
+              </linearGradient>
+              <radialGradient id="rvTeal" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#14b8a6" stop-opacity="0.38"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="rvBlue" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#3b82f6" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="rvBlur"><feGaussianBlur stdDeviation="18"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#rvBg)"/>
+            <circle cx="250" cy="230" r="230" fill="url(#rvTeal)"/>
+            <circle cx="500" cy="300" r="210" fill="url(#rvBlue)"/>
+
+            <g transform="translate(90 190)">
+              <rect x="0" y="0" width="460" height="270" rx="16" fill="rgba(255,255,255,.82)" stroke="#b9dfe4"/>
+              <rect x="0" y="0" width="460" height="34" rx="16" fill="#e6f6f7"/>
+              <circle cx="22" cy="17" r="5" fill="#0d9488"/>
+              <circle cx="40" cy="17" r="5" fill="#38bdf8"/>
+              <circle cx="58" cy="17" r="5" fill="#94a3b8"/>
+              <text x="120" y="22" font-family="JetBrains Mono, monospace" font-size="10" fill="#64748b">reference.js</text>
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#334155">
+                <text x="24" y="70"><tspan fill="#0f766e">gl.texImage2D</tspan>(</text>
+                <text x="44" y="90">gl.TEXTURE_2D, 0,</text>
+                <text x="44" y="110"><tspan fill="#1d4ed8">gl.RGBA</tspan>, gl.RGBA,</text>
+                <text x="44" y="130"><tspan fill="#1d4ed8">gl.UNSIGNED_BYTE</tspan>, image</text>
+                <text x="24" y="150">);</text>
+                <text x="24" y="186" fill="#64748b">// alokuje magazyn i kopiuje dane</text>
+                <text x="24" y="206" fill="#64748b">// sprawdź flipY i alignment</text>
+                <text x="24" y="226" fill="#64748b">// obraz musi być wczytany</text>
+              </g>
+            </g>
+
+            <g stroke-linecap="round">
+              <path d="M120 120 L250 180" stroke="#0d9488" stroke-width="2" opacity="0.45"/>
+              <path d="M520 120 L400 180" stroke="#3b82f6" stroke-width="2" opacity="0.4"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b">
+              <text x="100" y="108">getExtension</text>
+              <text x="480" y="108">texStorage2D</text>
+              <text x="470" y="560">exposure 1.00</text>
+              <text x="470" y="576">sRGB · on</text>
+            </g>
+            <g stroke="#b9dfe4" stroke-width="1" fill="none">
+              <rect x="42" y="440" width="132" height="70" rx="8"/>
+              <text x="54" y="462" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b">FRAME 0187</text>
+              <text x="54" y="480" font-family="JetBrains Mono, monospace" font-size="9" fill="#64748b">1920 × 1080</text>
+              <text x="54" y="498" font-family="JetBrains Mono, monospace" font-size="9" fill="#0f766e">2.4 ms</text>
+            </g>
+          </svg>
+          <div class="palette-float" aria-label="Paleta kolorów">
+            <span>Paleta</span>
+            <button class="sw" style="background:#0d9488" data-hex="#0d9488" aria-label="Kopiuj #0d9488"></button>
+            <button class="sw" style="background:#14b8a6" data-hex="#14b8a6" aria-label="Kopiuj #14b8a6"></button>
+            <button class="sw" style="background:#2563eb" data-hex="#2563eb" aria-label="Kopiuj #2563eb"></button>
+            <button class="sw" style="background:#38bdf8" data-hex="#38bdf8" aria-label="Kopiuj #38bdf8"></button>
+            <button class="sw" style="background:#0f172a" data-hex="#0f172a" aria-label="Kopiuj #0f172a"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2>Zanim <em>zaczniemy.</em></h2>
+          <p>Najczęstsze pytania osób, które chcą nauczyć się WebGL świadomie, a nie kolekcjonować tutoriale.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
+            <p>W grafice — tak. Zaczynamy od kontekstu i pierwszego trójkąta. Zakładamy jednak podstawy JavaScriptu: zmienne, funkcje, tablice i obiekty. Jeśli je masz, WebGL będzie znacznie prostszy.</p>
+          </details>
+          <details>
+            <summary>Czy platforma uruchamia mój kod? <span class="plus"></span></summary>
+            <p>Nie i to celowe. Nie ma tu edytora, sandboxu ani kompilatora. Kod z lekcji przenosisz do własnego projektu i uruchamiasz w przeglądarce. Platforma daje teorię, fragmenty kodu, quizy i notatki.</p>
+          </details>
+          <details>
+            <summary>Czego potrzebuję do nauki? <span class="plus"></span></summary>
+            <p>Przeglądarki z WebGL (niemal każda współczesna), edytora tekstu i lokalnego serwera statycznego. Do tekstur przyda się kilka obrazów, a do WebGL2 — karta i sterownik wspierające tę wersję. Reszta to JavaScript i GLSL ES.</p>
+          </details>
+          <details>
+            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
+            <p>Łącznie to około 44 godzin lekcji i drugie tyle praktyki poza platformą. W tempie jednej lekcji dziennie — półtora miesiąca do solidnych podstaw, trzy do świadomego renderu i WebGL2. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+          </details>
+          <details>
+            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
+            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2>Otwórz edytor.<br>I <em>zacznij.</em></h2>
+          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>TRIAD<small>akademia WebGL</small></span>
+          </a>
+          <p>Niezbędnik warsztatowy dla osób, które chcą zrozumieć grafikę. WebGL, shadery i render bez zbędnych ozdobników.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Platforma</h3>
+            <a href="platform.html#/dashboard">Panel nauki</a>
+            <a href="platform.html#/courses">Katalog kursów</a>
+            <a href="platform.html#/reference">Referencja API</a>
+            <a href="platform.html#/cheatsheet">Ściągawka</a>
+            <a href="platform.html#/badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h3>Ścieżki</h3>
+            <a href="platform.html#/path/core">WebGL — fundamenty</a>
+            <a href="platform.html#/path/pro">WebGL — praktyka</a>
+            <a href="platform.html#/course/start">Start z WebGL</a>
+            <a href="platform.html#/course/shadery">Shadery i GLSL</a>
+          </div>
+          <div class="footer-col">
+            <h3>Informacje</h3>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda">Metoda</a>
+            <a href="README.md">Dokumentacja</a>
+            <a href="platform.html#/dashboard">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 TRIAD · akademia WebGL</div>
+        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-01-start.js"></script>
+  <script src="assets/js/courses-02-bufory.js"></script>
+  <script src="assets/js/courses-03-shadery.js"></script>
+  <script src="assets/js/courses-04-transformacje.js"></script>
+  <script src="assets/js/courses-05-tekstury.js"></script>
+  <script src="assets/js/courses-06-swiatlo.js"></script>
+  <script src="assets/js/courses-07-ramy.js"></script>
+  <script src="assets/js/courses-08-instancing.js"></script>
+  <script src="assets/js/courses-09-post.js"></script>
+  <script src="assets/js/courses-10-webgl2.js"></script>
+  <script src="assets/js/courses-11-debug.js"></script>
+  <script src="assets/js/reference.js"></script>
+  <script src="assets/js/data/en/data.en.js"></script>
+  <script src="assets/js/data/en/courses-01-start.en.js"></script>
+  <script src="assets/js/data/en/courses-02-bufory.en.js"></script>
+  <script src="assets/js/data/en/courses-03-shadery.en.js"></script>
+  <script src="assets/js/data/en/courses-04-transformacje.en.js"></script>
+  <script src="assets/js/data/en/courses-05-tekstury.en.js"></script>
+  <script src="assets/js/data/en/courses-06-swiatlo.en.js"></script>
+  <script src="assets/js/data/en/courses-07-ramy.en.js"></script>
+  <script src="assets/js/data/en/courses-08-instancing.en.js"></script>
+  <script src="assets/js/data/en/courses-09-post.en.js"></script>
+  <script src="assets/js/data/en/courses-10-webgl2.en.js"></script>
+  <script src="assets/js/data/en/courses-11-debug.en.js"></script>
+  <script src="assets/js/data/en/reference.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

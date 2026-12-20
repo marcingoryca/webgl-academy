@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforma — TRIAD</title>
+  <meta name="description" content="Platforma nauki WebGL: kontekst, bufory, shadery, macierze, tekstury, światło, framebuffery, instancing, post-processing i WebGL2. Czysta teoria i opisy funkcji po polsku — kod uruchamiasz poza platformą.">
+  <meta name="theme-color" content="#f6f9f9">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("triad-lang");
+        var l = q === "en" || q === "pl" ? q : (s === "en" ? "en" : "pl");
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f9f9'/%3E%3Cpath d='M32 8 56 52H8Z' fill='%230d9488' stroke='%230f172a' stroke-width='2'/%3E%3Cpath d='M32 8v44M8 52l24-26 24 26' stroke='%230ea5e9' stroke-width='2' opacity='.85'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <aside class="sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>TRIAD<small>akademia WebGL</small></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Nawigacja platformy">
+        <a class="side-link" href="#/dashboard" data-section="dashboard">
+          <span data-icon="home"></span> Panel nauki
+        </a>
+        <a class="side-link" href="#/courses" data-section="courses">
+          <span data-icon="book"></span> Katalog kursów
+          <span class="count">11</span>
+        </a>
+        <a class="side-link" href="#/reference" data-section="reference">
+          <span data-icon="search"></span> Referencja API
+        </a>
+        <a class="side-link" href="#/cheatsheet" data-section="cheatsheet">
+          <span data-icon="list"></span> Ściągawka
+        </a>
+        <a class="side-link" href="#/badges" data-section="badges">
+          <span data-icon="award"></span> Odznaki
+        </a>
+
+        <div class="side-label">Ścieżki</div>
+        <a class="side-path" href="#/path/core">
+          <span class="pip pip--warm" aria-hidden="true"></span> WebGL — fundamenty
+        </a>
+        <a class="side-path" href="#/path/pro">
+          <span class="pip pip--pink" aria-hidden="true"></span> WebGL — praktyka
+        </a>
+      </nav>
+
+      <div class="side-profile" id="sideProfile"></div>
+
+      <div class="sidebar-foot">
+        <span>TRIAD v1.0</span>
+        <a href="index.html">Strona główna</a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="crumbs" id="crumbs"></div>
+
+        <div class="top-actions">
+          <div class="lang-switch lang-switch--compact" role="group" aria-label="Język / Language">
+            <button class="lang-btn" type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+            <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K">
+            <span data-icon="search"></span>
+            <span>Szukaj…</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <span class="xp-pill" id="xpPill"></span>
+        </div>
+      </header>
+
+      <main class="view" id="view"></main>
+    </div>
+
+    <div class="app-overlay" aria-hidden="true"></div>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy">
+      <div class="palette-box">
+        <div class="palette-input-wrap">
+          <span data-icon="search"></span>
+          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, funkcji…" autocomplete="off" spellcheck="false" aria-label="Szukaj">
+          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę">esc</button>
+        </div>
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;color:#59627d;font-family:system-ui,sans-serif">
+      Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji i zapisu postępów.
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-01-start.js"></script>
+  <script src="assets/js/courses-02-bufory.js"></script>
+  <script src="assets/js/courses-03-shadery.js"></script>
+  <script src="assets/js/courses-04-transformacje.js"></script>
+  <script src="assets/js/courses-05-tekstury.js"></script>
+  <script src="assets/js/courses-06-swiatlo.js"></script>
+  <script src="assets/js/courses-07-ramy.js"></script>
+  <script src="assets/js/courses-08-instancing.js"></script>
+  <script src="assets/js/courses-09-post.js"></script>
+  <script src="assets/js/courses-10-webgl2.js"></script>
+  <script src="assets/js/courses-11-debug.js"></script>
+  <script src="assets/js/reference.js"></script>
+  <script src="assets/js/data/en/data.en.js"></script>
+  <script src="assets/js/data/en/courses-01-start.en.js"></script>
+  <script src="assets/js/data/en/courses-02-bufory.en.js"></script>
+  <script src="assets/js/data/en/courses-03-shadery.en.js"></script>
+  <script src="assets/js/data/en/courses-04-transformacje.en.js"></script>
+  <script src="assets/js/data/en/courses-05-tekstury.en.js"></script>
+  <script src="assets/js/data/en/courses-06-swiatlo.en.js"></script>
+  <script src="assets/js/data/en/courses-07-ramy.en.js"></script>
+  <script src="assets/js/data/en/courses-08-instancing.en.js"></script>
+  <script src="assets/js/data/en/courses-09-post.en.js"></script>
+  <script src="assets/js/data/en/courses-10-webgl2.en.js"></script>
+  <script src="assets/js/data/en/courses-11-debug.en.js"></script>
+  <script src="assets/js/data/en/reference.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/platform.js"></script>
+</body>
+</html>
